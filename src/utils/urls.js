@@ -16,11 +16,11 @@ export function getProviderUrl(provider, mapType) {
     case Providers.MAPBOX:
       switch (mapType) {
         case MapTypes.ROADMAP:
-          return 'https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token={apiKey}';
+          return 'https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/512/{z}/{x}/{y}@2x?access_token={apiKey}';
         case MapTypes.SATELLITE:
-          return 'https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/{z}/{x}/{y}?access_token={apiKey}';
+          return 'https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/512/{z}/{x}/{y}@2x?access_token={apiKey}';
         case MapTypes.HYBRID:
-          return 'https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/{z}/{x}/{y}?access_token={apiKey}';
+          return 'https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token={apiKey}';
         default:
           throw new Error('Map type ' + mapType + ' not supported for Mapbox');
       }

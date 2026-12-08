@@ -176,7 +176,7 @@ function getTileUrls(templateUrl, bounds, zoom, tileSize, options) {
 }
 
 function getTileUrl(urlTemplate, data) {
-  return Util.template(urlTemplate, data);
+  return Util.template(urlTemplate, { ...data, z: data.z + (data.zoomOffset ?? 0) });
 }
 
 async function saveTileUrls(tileUrls, mapName, progressHandler) {
