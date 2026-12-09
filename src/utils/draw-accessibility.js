@@ -67,12 +67,15 @@ export function watchDrawAccessibility(map, getLocale) {
 
   // A middle handle turns into a vertex handle, in place, once the user clicks or drags it.
   const relabel = (event) => labelHandle(event.target, getLocale());
+  // Geoman registers its `moveend` handler at `movestart`: registering ours then, it runs after Geoman's.
+  const relabelAfterDrag = (event) => event.target.once('moveend', relabel);
   const onLayerAdd = ({ layer }) => {
     if (!isHandle(layer)) {
       return;
     }
     labelHandle(layer, getLocale());
-    layer.on('click moveend', relabel);
+    layer.on('click', relabel);
+    layer.on('movestart', relabelAfterDrag);
   };
 
   map.on('layeradd', onLayerAdd);
@@ -82,6 +85,10 @@ export function watchDrawAccessibility(map, getLocale) {
   return () => {
     map.off('layeradd', onLayerAdd);
     map.off('pm:langchange', labelAll);
-    map.eachLayer((layer) => layer.off('click moveend', relabel));
+    map.eachLayer((layer) => {
+      layer.off('click', relabel);
+      layer.off('movestart', relabelAfterDrag);
+      layer.off('moveend', relabel);
+    });
   };
 }

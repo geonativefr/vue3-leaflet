@@ -131,6 +131,20 @@ describe('DrawControl edit handles', () => {
     expect(middle.getAttribute('aria-label')).toBe('Sommet de la zone');
   });
 
+  it('renames a middle handle once it was dragged into a vertex', async () => {
+    await mount({ locale: 'fr' });
+
+    L.polygon(VERTEX_SQUARE).addTo(map).pm.enable();
+    const middle = handles().find((handle) => handle.classList.contains('marker-icon-middle'));
+    const marker = Object.values(map._layers).find((layer) => layer._icon === middle);
+
+    marker.fire('movestart');
+    marker.fire('moveend');
+
+    expect(middle.classList.contains('marker-icon-middle')).toBe(false);
+    expect(middle.getAttribute('aria-label')).toBe('Sommet de la zone');
+  });
+
   it('names the handles of the shape being drawn', async () => {
     await mount({ locale: 'fr' });
 
