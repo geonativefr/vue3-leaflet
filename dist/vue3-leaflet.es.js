@@ -19937,12 +19937,14 @@ function watchDrawAccessibility(map, getLocale) {
     map.eachLayer((layer) => labelHandle(layer, getLocale()));
   };
   const relabel = (event) => labelHandle(event.target, getLocale());
+  const relabelAfterDrag = (event) => event.target.once("moveend", relabel);
   const onLayerAdd = ({ layer }) => {
     if (!isHandle(layer)) {
       return;
     }
     labelHandle(layer, getLocale());
-    layer.on("click moveend", relabel);
+    layer.on("click", relabel);
+    layer.on("movestart", relabelAfterDrag);
   };
   map.on("layeradd", onLayerAdd);
   map.on("pm:langchange", labelAll);
@@ -19950,7 +19952,11 @@ function watchDrawAccessibility(map, getLocale) {
   return () => {
     map.off("layeradd", onLayerAdd);
     map.off("pm:langchange", labelAll);
-    map.eachLayer((layer) => layer.off("click moveend", relabel));
+    map.eachLayer((layer) => {
+      layer.off("click", relabel);
+      layer.off("movestart", relabelAfterDrag);
+      layer.off("moveend", relabel);
+    });
   };
 }
 var DrawControl = renderless({
