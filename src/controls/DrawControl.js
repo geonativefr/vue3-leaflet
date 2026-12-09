@@ -1,8 +1,9 @@
 import { whenever } from '@vueuse/core';
-import { inject, nextTick } from 'vue';
+import { inject, nextTick, onBeforeUnmount } from 'vue';
 import L from 'leaflet';
 import '@geoman-io/leaflet-geoman-free';
 import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
+import { watchDrawAccessibility } from '../utils/draw-accessibility.js';
 import { renderless } from '../utils/utils.js';
 
 export default renderless({
@@ -63,10 +64,15 @@ export default renderless({
   emits: ['drawstart', 'drawend', 'cancel'],
   async setup(props, { emit }) {
     const map = inject('map');
+    let stopAccessibility;
+    onBeforeUnmount(() => stopAccessibility?.());
+
     const init = (map) => {
       map.pm.addControls({ ...props });
       map.pm.enableGlobalEditMode();
       map.pm.enableGlobalRemovalMode();
+      // Geoman names neither its toolbar buttons nor its handles: name them, in the language it displays.
+      stopAccessibility = watchDrawAccessibility(map, () => L.PM.activeLang);
       map.pm.setLang(props.locale);
 
       const layers = L.featureGroup();
