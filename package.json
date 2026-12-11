@@ -19,7 +19,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "prettier:check": "prettier --check \"src/**\" --ignore-unknown",
-    "prettier:fix": "prettier -w \"src/**\" --ignore-unknown"
+    "prettier:fix": "prettier -w \"src/**\" --ignore-unknown",
+    "test": "vitest run"
   },
   "dependencies": {
     "@geoman-io/leaflet-geoman-free": "2.14.2",
@@ -40,10 +41,12 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^2.3.3",
+    "jsdom": "^24.1.0",
     "path": "^0.12.7",
     "prettier": "^3.3.3",
     "sass": "^1.66.0",
     "vite": "^2.9.9",
-    "vite-plugin-css-injected-by-js": "^3.3.0"
+    "vite-plugin-css-injected-by-js": "^3.3.0",
+    "vitest": "^1.6.0"
   }
 }
